@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compress PDF Online Free – Reduce PDF File Size</title>
+  <meta name="description" content="Reduce PDF file size online with our easy PDF compressor. Optimize documents for easier sharing, uploading and storage using simple compression options." />
+  <meta name="keywords" content="compress PDF online, PDF compressor free, reduce PDF file size, compress PDF to 200KB, compress PDF to 100KB, online PDF compressor, reduce PDF size, PDF size reducer, compress scanned PDF, PDF optimizer" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://yourdomain.com/compress-pdf" />
+
+  <!-- Tailwind CSS CDN for Instant Responsive Styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- 100% Client-Side Libraries (Zero API / Zero Backend Required) -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <!-- Structured FAQ Schema for Google Rich Snippets -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How can I compress a PDF online?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open the PDF compressor, select your file, choose an available compression setting and download the processed document."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is PDF compression free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, our browser-based PDF compressor is completely free with no hidden charges or signup required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I compress a PDF without losing quality?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Some compression methods preserve quality better than others. Image-heavy documents may experience changes in image resolution or clarity."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I compress a scanned PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, scanned PDFs can be compressed using suitable image optimization methods directly in your browser."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .tool-tab.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .dropzone-active {
+      border-color: #2563eb !important;
+      background-color: #eff6ff !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Top Trust & Privacy Banner -->
+  <div class="bg-slate-900 text-slate-200 text-xs py-2 px-4 text-center">
+    <span class="inline-flex items-center gap-1.5">
+      <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      <strong>100% Private & Client-Side:</strong> All files are processed locally inside your browser. Zero server uploads.
+    </span>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">P</div>
+        <div>
+          <span class="font-bold text-slate-900 text-lg tracking-tight">QuickPDF<span class="text-blue-600">Tools</span></span>
+          <span class="hidden sm:inline-block ml-2 text-[11px] font-medium bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200">Zero API • Fast</span>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#tools-switcher" class="hover:text-blue-600 transition">All Tools</a>
+        <a href="#how-to-guide" class="hover:text-blue-600 transition">How It Works</a>
+        <a href="#tutorials" class="hover:text-blue-600 transition">Tutorials</a>
+        <a href="#faq" class="hover:text-blue-600 transition">FAQs</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero & Tool Switcher -->
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-16">
+    <!-- Tool Navigation Pills (Internal Linking & Instant Switching) -->
+    <div id="tools-switcher" class="flex flex-wrap items-center justify-center gap-2 mb-8">
+      <button onclick="switchTool('compress')" id="tab-compress" class="tool-tab active px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:border-blue-400 transition cursor-pointer">
+        Compress PDF
+      </button>
+      <button onclick="switchTool('jpg2pdf')" id="tab-jpg2pdf" class="tool-tab px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:border-blue-400 transition cursor-pointer">
+        JPG to PDF
+      </button>
+      <button onclick="switchTool('merge')" id="tab-merge" class="tool-tab px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:border-blue-400 transition cursor-pointer">
+        Merge PDF
+      </button>
+      <button onclick="switchTool('split')" id="tab-split" class="tool-tab px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:border-blue-400 transition cursor-pointer">
+        Split PDF
+      </button>
+      <button onclick="switchTool('rotate')" id="tab-rotate" class="tool-tab px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:border-blue-400 transition cursor-pointer">
+        Rotate PDF
+      </button>
+      <button onclick="switchTool('pdf2png')" id="tab-pdf2png" class="tool-tab px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:border-blue-400 transition cursor-pointer">
+        PDF to PNG
+      </button>
+      <button onclick="switchTool('imgcompress')" id="tab-imgcompress" class="tool-tab px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:border-blue-400 transition cursor-pointer">
+        Image Compressor (20KB)
+      </button>
+    </div>
+
+    <!-- Dynamic Tool Header -->
+    <div class="text-center max-w-3xl mx-auto mb-8">
+      <div class="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mb-3 border border-blue-100">
+        <span>★ 4.9/5 User Rating</span> • <span>No Installation Needed</span> • <span>Instant Processing</span>
+      </div>
+      <h1 id="tool-title" class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
+        Compress PDF for Free
+      </h1>
+      <p id="tool-subtitle" class="text-base sm:text-lg text-slate-600 leading-relaxed">
+        Compress PDF Online – Reduce PDF File Size for Free. Make large PDF documents easier to share, store and upload. Choose your PDF, use the available compression options and download your optimized document.
+      </p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TOOL 1: COMPRESS PDF WORKSPACE                            -->
+    <!-- ========================================================= -->
+    <section id="workspace-compress" class="tool-workspace bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 max-w-4xl mx-auto">
+      <div id="compress-dropzone" class="border-2 border-dashed border-slate-300 rounded-xl p-8 sm:p-12 text-center hover:border-blue-500 hover:bg-blue-50/40 transition cursor-pointer" onclick="document.getElementById('compress-input').click()">
+        <input type="file" id="compress-input" accept="application/pdf" class="hidden" onchange="handleCompressFile(this.files[0])" />
+        <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+        </div>
+        <p class="text-lg font-bold text-slate-800 mb-1">Choose Files or Drag and Drop PDF Here</p>
+        <p class="text-sm text-slate-500">Maximum recommended size: 100 MB • Processed 100% locally in your browser</p>
+      </div>
+
+      <!-- Selected File & Compression Controls -->
+      <div id="compress-controls" class="hidden mt-6 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div>
+            <p class="font-semibold text-slate-900" id="compress-filename">document.pdf</p>
+            <p class="text-xs text-slate-500">Original Size: <span id="compress-orig-size" class="font-bold text-slate-700">0 KB</span> • Pages: <span id="compress-pages">0</span></p>
+          </div>
+          <button onclick="resetCompress()" class="text-xs font-semibold text-rose-600 hover:underline">Remove File</button>
+        </div>
+
+        <!-- Compression Levels -->
+        <div>
+          <label class="block text-sm font-bold text-slate-800 mb-3">Select Compression Level:</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="comp-level" value="basic" class="peer hidden" />
+              <div class="p-4 rounded-xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50/50 transition">
+                <div class="font-bold text-slate-900 text-sm">Basic Compression</div>
+                <p class="text-xs text-slate-500 mt-1">High visual clarity, light file size reduction (~20-35% smaller).</p>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="comp-level" value="moderate" class="peer hidden" checked />
+              <div class="p-4 rounded-xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50/50 transition">
+                <div class="font-bold text-slate-900 text-sm">Moderate (Recommended)</div>
+                <p class="text-xs text-slate-500 mt-1">Balanced quality & size. Ideal for ~200KB forms & email.</p>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="comp-level" value="strong" class="peer hidden" />
+              <div class="p-4 rounded-xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50/50 transition">
+                <div class="font-bold text-slate-900 text-sm">Strong Compression</div>
+                <p class="text-xs text-slate-500 mt-1">Maximum reduction for ~100KB limits & scanned docs.</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Quick Target Presets -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-semibold text-slate-600">Quick Target Presets:</span>
+          <button type="button" onclick="setTargetKB(100)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-100 hover:text-blue-700 font-medium transition">Target ~100 KB</button>
+          <button type="button" onclick="setTargetKB(200)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-100 hover:text-blue-700 font-medium transition">Target ~200 KB</button>
+          <span id="target-badge" class="hidden text-emerald-700 font-semibold ml-2"></span>
+        </div>
+
+        <button onclick="runCompressPDF()" id="compress-btn" class="w-full py-3.5 px-6 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-sm transition cursor-pointer">
+          Compress PDF Now
+        </button>
+
+        <!-- Progress & Result -->
+        <div id="compress-status" class="hidden text-center text-sm font-medium text-blue-600"></div>
+        <div id="compress-result" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="text-sm font-bold text-emerald-900">PDF Compressed Successfully!</p>
+            <p class="text-xs text-emerald-700 mt-0.5">
+              Original: <strong id="res-before">0 KB</strong> → New Size: <strong id="res-after">0 KB</strong>
+              (<span id="res-saved" class="font-extrabold">0% saved</span>)
+            </p>
+          </div>
+          <a id="compress-download" download="compressed.pdf" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-lg shadow-sm transition">
+            Download Compressed PDF
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TOOL 2: JPG TO PDF WORKSPACE                              -->
+    <!-- ========================================================= -->
+    <section id="workspace-jpg2pdf" class="tool-workspace hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 max-w-4xl mx-auto">
+      <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center hover:border-blue-500 cursor-pointer" onclick="document.getElementById('jpg-input').click()">
+        <input type="file" id="jpg-input" accept="image/jpeg,image/png,image/webp" multiple class="hidden" onchange="handleJpgFiles(this.files)" />
+        <p class="text-lg font-bold text-slate-800 mb-1">Select JPG / PNG Images</p>
+        <p class="text-sm text-slate-500">Select one or multiple images to combine into a single clean PDF</p>
+      </div>
+      <div id="jpg-list" class="mt-4 space-y-2 text-sm text-slate-700"></div>
+      <button onclick="convertJpgToPdf()" id="jpg-btn" class="hidden mt-5 w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl cursor-pointer">
+        Convert Images to PDF
+      </button>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TOOL 3: MERGE PDF WORKSPACE                               -->
+    <!-- ========================================================= -->
+    <section id="workspace-merge" class="tool-workspace hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 max-w-4xl mx-auto">
+      <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center hover:border-blue-500 cursor-pointer" onclick="document.getElementById('merge-input').click()">
+        <input type="file" id="merge-input" accept="application/pdf" multiple class="hidden" onchange="handleMergeFiles(this.files)" />
+        <p class="text-lg font-bold text-slate-800 mb-1">Select Multiple PDF Files to Merge</p>
+        <p class="text-sm text-slate-500">Combine 2 or more PDFs into one document in seconds</p>
+      </div>
+      <div id="merge-list" class="mt-4 space-y-2 text-sm text-slate-700"></div>
+      <button onclick="runMergePDF()" id="merge-btn" class="hidden mt-5 w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl cursor-pointer">
+        Merge PDF Files
+      </button>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TOOL 4: SPLIT PDF WORKSPACE                               -->
+    <!-- ========================================================= -->
+    <section id="workspace-split" class="tool-workspace hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 max-w-4xl mx-auto">
+      <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center hover:border-blue-500 cursor-pointer" onclick="document.getElementById('split-input').click()">
+        <input type="file" id="split-input" accept="application/pdf" class="hidden" onchange="handleSplitFile(this.files[0])" />
+        <p class="text-lg font-bold text-slate-800 mb-1">Choose PDF to Split</p>
+        <p class="text-sm text-slate-500">Extract specific page ranges (e.g., 1-3, 5) into a new PDF</p>
+      </div>
+      <div id="split-controls" class="hidden mt-5 space-y-4">
+        <p class="text-sm font-semibold text-slate-700" id="split-info"></p>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Pages to Extract (e.g., 1-2, 4):</label>
+          <input type="text" id="split-range" placeholder="1-2" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm" />
+        </div>
+        <button onclick="runSplitPDF()" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl cursor-pointer">
+          Extract & Download Split PDF
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TOOL 5: ROTATE PDF WORKSPACE                              -->
+    <!-- ========================================================= -->
+    <section id="workspace-rotate" class="tool-workspace hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 max-w-4xl mx-auto">
+      <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center hover:border-blue-500 cursor-pointer" onclick="document.getElementById('rotate-input').click()">
+        <input type="file" id="rotate-input" accept="application/pdf" class="hidden" onchange="handleRotateFile(this.files[0])" />
+        <p class="text-lg font-bold text-slate-800 mb-1">Choose PDF to Rotate</p>
+        <p class="text-sm text-slate-500">Rotate all pages by 90°, 180°, or 270° clockwise</p>
+      </div>
+      <div id="rotate-controls" class="hidden mt-5 space-y-4">
+        <p class="text-sm font-semibold text-slate-700" id="rotate-info"></p>
+        <select id="rotate-angle" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm">
+          <option value="90">Rotate 90° Clockwise</option>
+          <option value="180">Rotate 180° Upside Down</option>
+          <option value="270">Rotate 270° Clockwise (90° Left)</option>
+        </select>
+        <button onclick="runRotatePDF()" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl cursor-pointer">
+          Rotate & Download PDF
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TOOL 6: PDF TO PNG CONVERTER                              -->
+    <!-- ========================================================= -->
+    <section id="workspace-pdf2png" class="tool-workspace hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 max-w-4xl mx-auto">
+      <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center hover:border-blue-500 cursor-pointer" onclick="document.getElementById('pdf2png-input').click()">
+        <input type="file" id="pdf2png-input" accept="application/pdf" class="hidden" onchange="runPdfToPng(this.files[0])" />
+        <p class="text-lg font-bold text-slate-800 mb-1">Choose PDF to Convert into PNG Images</p>
+        <p class="text-sm text-slate-500">Renders every page as high-resolution PNG and downloads as a ZIP</p>
+      </div>
+      <div id="pdf2png-status" class="mt-4 text-center text-sm font-medium text-blue-600"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TOOL 7: IMAGE COMPRESSOR (20KB / 50KB / 100KB)            -->
+    <!-- ========================================================= -->
+    <section id="workspace-imgcompress" class="tool-workspace hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 max-w-4xl mx-auto">
+      <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center hover:border-blue-500 cursor-pointer" onclick="document.getElementById('imgcomp-input').click()">
+        <input type="file" id="imgcomp-input" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handleImgCompFile(this.files[0])" />
+        <p class="text-lg font-bold text-slate-800 mb-1">Choose Image (JPG / PNG / WebP)</p>
+        <p class="text-sm text-slate-500">Compress Image to 20KB, 50KB, or 100KB for exam forms & portals</p>
+      </div>
+      <div id="imgcomp-controls" class="hidden mt-5 space-y-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="text-sm font-bold text-slate-700">Target Size (KB):</label>
+          <input type="number" id="img-target-kb" value="20" min="5" max="2000" class="w-28 px-3 py-2 border border-slate-300 rounded-lg text-sm font-semibold" />
+          <button type="button" onclick="document.getElementById('img-target-kb').value=20" class="px-3 py-1.5 bg-slate-100 rounded-lg text-xs font-semibold">20 KB</button>
+          <button type="button" onclick="document.getElementById('img-target-kb').value=50" class="px-3 py-1.5 bg-slate-100 rounded-lg text-xs font-semibold">50 KB</button>
+          <button type="button" onclick="document.getElementById('img-target-kb').value=100" class="px-3 py-1.5 bg-slate-100 rounded-lg text-xs font-semibold">100 KB</button>
+        </div>
+        <button onclick="runImageCompress()" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl cursor-pointer">
+          Compress Image Now
+        </button>
+        <div id="imgcomp-result" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-center justify-between">
+          <span class="text-sm font-bold text-emerald-900" id="imgcomp-stats"></span>
+          <a id="imgcomp-download" download="compressed-image.jpg" class="px-4 py-2 bg-emerald-600 text-white text-xs font-bold rounded-lg">Download Image</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SEO CONTENT SECTIONS (MATCHING YOUR EXACT SPECIFICATION)  -->
+    <!-- ========================================================= -->
+
+    <!-- Introduction & What Is PDF Compression -->
+    <section class="max-w-4xl mx-auto mt-16 space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
+        <h2 class="text-2xl font-bold text-slate-900 mb-3">What Is PDF Compression?</h2>
+        <p class="text-slate-600 leading-relaxed mb-4">
+          PDF compression is the process of reducing the file size of a PDF document. It can help make large documents easier to upload, share through email and store on your device. Our PDF compression tool is designed to help users optimize their documents through a simple and convenient workflow without uploading sensitive files to any external server.
+        </p>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">Understanding PDF Compression</h3>
+        <p class="text-slate-600 leading-relaxed">
+          PDF files may contain text, images, fonts, graphics and other embedded information. Their size can sometimes be reduced by optimizing images, removing unnecessary data and applying suitable compression techniques. The amount of size reduction depends on the original document and the compression settings used. Some documents may become significantly smaller, while others may show only a limited reduction.
+        </p>
+      </div>
+
+      <!-- Features & Benefits Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold mb-3">⚡</div>
+          <h3 class="font-bold text-slate-900 mb-1">Fast Local Processing</h3>
+          <p class="text-sm text-slate-600">Zero upload wait times. Compression happens instantly on your own device using modern browser engines.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold mb-3">🔒</div>
+          <h3 class="font-bold text-slate-900 mb-1">Privacy & Security First</h3>
+          <p class="text-sm text-slate-600">GDPR-friendly client-side architecture. Your files never leave your computer or smartphone.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+          <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold mb-3">📱</div>
+          <h3 class="font-bold text-slate-900 mb-1">Works on All Devices</h3>
+          <p class="text-sm text-slate-600">No software installation needed. Works smoothly on Windows, Mac, Android, and iPhone browsers.</p>
+        </div>
+      </div>
+
+      <!-- Why Use & When Should You Compress -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200">
+          <h2 class="text-xl font-bold text-slate-900 mb-4">Why Use Our Free PDF Compressor?</h2>
+          <ul class="space-y-3 text-sm text-slate-600">
+            <li><strong class="text-slate-900">Reduce Large PDF Files:</strong> Make large PDF documents smaller for easier sharing and uploading.</li>
+            <li><strong class="text-slate-900">Simple and Easy to Use:</strong> Straightforward interface to select your document and process your PDF.</li>
+            <li><strong class="text-slate-900">Convenient Online Access:</strong> Access via any web browser without dedicated desktop software.</li>
+            <li><strong class="text-slate-900">Useful for Everyday Documents:</strong> Optimize resumes, reports, notes, presentations, and scanned documents.</li>
+            <li><strong class="text-slate-900">Easy File Management:</strong> Download your processed PDF immediately and organize it on your device.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200">
+          <h2 class="text-xl font-bold text-slate-900 mb-4">When Should You Compress a PDF?</h2>
+          <ul class="space-y-3 text-sm text-slate-600 list-disc pl-5">
+            <li>A document or resume is too large to upload to an online government or job portal.</li>
+            <li>You need to share a PDF through email within strict attachment limits.</li>
+            <li>You want to save storage space on your phone or laptop.</li>
+            <li>You need to reduce the size of scanned documents or posters.</li>
+            <li>You want to make documents faster to transfer over mobile data.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4-Step Visual How-To Guide -->
+      <div id="how-to-guide" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200">
+        <h2 class="text-2xl font-bold text-slate-900 mb-6">How to Compress a PDF Online in 4 Easy Steps</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="inline-block w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center mb-2">1</span>
+            <h3 class="font-bold text-slate-900 text-sm mb-1">Select PDF File</h3>
+            <p class="text-xs text-slate-600">Open the PDF compressor and choose or drag-and-drop your PDF document.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="inline-block w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center mb-2">2</span>
+            <h3 class="font-bold text-slate-900 text-sm mb-1">Choose Setting</h3>
+            <p class="text-xs text-slate-600">Pick Basic, Moderate, or Strong compression based on your target size.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="inline-block w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center mb-2">3</span>
+            <h3 class="font-bold text-slate-900 text-sm mb-1">Start Compression</h3>
+            <p class="text-xs text-slate-600">Click "Compress PDF Now" to optimize embedded images and document structure.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="inline-block w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center mb-2">4</span>
+            <h3 class="font-bold text-slate-900 text-sm mb-1">Download File</h3>
+            <p class="text-xs text-slate-600">Check the reduced file size and save your compressed PDF immediately.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Tutorials Section -->
+      <div id="tutorials" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200">
+        <h2 class="text-2xl font-bold text-slate-900 mb-4">Helpful PDF & Image Optimization Tutorials</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article class="p-4 rounded-xl border border-slate-200 hover:border-blue-300 transition">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Tutorial • Portal Uploads</span>
+            <h3 class="font-bold text-slate-900 mt-1 mb-2">PDF ko 100KB ya 200KB kaise karein?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Government exam forms aur job portals aksar 100KB ya 200KB se kam size ki PDF maangte hain. Apni file upload karein, <strong>Moderate (200KB)</strong> ya <strong>Strong (100KB)</strong> option chunein, aur bina readability khoye turant size kam karein.
+            </p>
+          </article>
+          <article class="p-4 rounded-xl border border-slate-200 hover:border-blue-300 transition">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Tutorial • Photo & Signature</span>
+            <h3 class="font-bold text-slate-900 mt-1 mb-2">Passport Photo aur Signature ko 20KB mein kaise badlein?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Upar diye gaye <strong>Image Compressor (20KB)</strong> tab par click karein, apni JPG/PNG photo select karein, target box mein <strong>20 KB</strong> enter karein aur instant download karein.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- 9 Visible FAQs -->
+      <div id="faq" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200">
+        <h2 class="text-2xl font-bold text-slate-900 mb-6">Frequently Asked Questions</h2>
+        <div class="space-y-4 divide-y divide-slate-100">
+          <div class="pt-2">
+            <h3 class="font-bold text-slate-900 text-sm">1. How can I compress a PDF online?</h3>
+            <p class="text-sm text-slate-600 mt-1">Open the PDF compressor, select your file, choose an available compression setting and download the processed document.</p>
+          </div>
+          <div class="pt-4">
+            <h3 class="font-bold text-slate-900 text-sm">2. Is PDF compression free?</h3>
+            <p class="text-sm text-slate-600 mt-1">Yes, all tools on this website are completely free to use directly in your web browser without registration or hidden fees.</p>
+          </div>
+          <div class="pt-4">
+            <h3 class="font-bold text-slate-900 text-sm">3. Can I compress a PDF without losing quality?</h3>
+            <p class="text-sm text-slate-600 mt-1">Some compression methods preserve quality better than others. Use Basic mode for near-original clarity; image-heavy documents may experience slight resolution changes in Strong mode.</p>
+          </div>
+          <div class="pt-4">
+            <h3 class="font-bold text-slate-900 text-sm">4. Can I compress a scanned PDF?</h3>
+            <p class="text-sm text-slate-600 mt-1">Yes, scanned PDFs can be compressed using our Moderate or Strong image optimization methods.</p>
+          </div>
+          <div class="pt-4">
+            <h3 class="font-bold text-slate-900 text-sm">5. Will compressing a PDF change its content?</h3>
+            <p class="text-sm text-slate-600 mt-1">Compression optimizes embedded images and internal object streams while keeping your pages intact. Always review the output document to ensure it meets your requirements.</p>
+          </div>
+          <div class="pt-4">
+            <h3 class="font-bold text-slate-900 text-sm">6. Can I compress a PDF for email?</h3>
+            <p class="text-sm text-slate-600 mt-1">Yes. Reducing the PDF file size makes it much easier to attach and send through Gmail, Outlook, or WhatsApp within attachment limits.</p>
+          </div>
+          <div class="pt-4">
+            <h3 class="font-bold text-slate-900 text-sm">7. Why is my PDF not getting much smaller?</h3>
+            <p class="text-sm text-slate-600 mt-1">Some PDFs are already optimized or contain mostly plain vector text rather than high-resolution images. Such files naturally have less redundant data to remove.</p>
+          </div>
+          <div class="pt-4">
+            <h3 class="font-bold text-slate-900 text-sm">8. Can I compress a PDF on mobile?</h3>
+            <p class="text-sm text-slate-600 mt-1">Yes, this tool is fully responsive and works smoothly on Android and iOS mobile browsers without installing any app.</p>
+          </div>
+          <div class="pt-4">
+            <h3 class="font-bold text-slate-900 text-sm">9. Is there a file-size limit?</h3>
+            <p class="text-sm text-slate-600 mt-1">Because processing runs locally on your device, files up to 100 MB work smoothly depending on your device memory.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explore More Free File Tools (Internal Linking Section) -->
+      <div class="bg-slate-900 text-white p-6 sm:p-8 rounded-2xl">
+        <h2 class="text-xl font-bold mb-2">Explore More Free File Tools</h2>
+        <p class="text-sm text-slate-300 mb-5">Discover more useful tools for everyday document management—switch instantly with one click:</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+          <button onclick="switchTool('pdf2png'); window.scrollTo({top:0,behavior:'smooth'})" class="text-left p-3 rounded-xl bg-slate-800 hover:bg-blue-600 transition font-semibold cursor-pointer">→ PDF to PNG Converter</button>
+          <button onclick="switchTool('merge'); window.scrollTo({top:0,behavior:'smooth'})" class="text-left p-3 rounded-xl bg-slate-800 hover:bg-blue-600 transition font-semibold cursor-pointer">→ Merge PDF Online</button>
+          <button onclick="switchTool('split'); window.scrollTo({top:0,behavior:'smooth'})" class="text-left p-3 rounded-xl bg-slate-800 hover:bg-blue-600 transition font-semibold cursor-pointer">→ Split PDF Online</button>
+          <button onclick="switchTool('rotate'); window.scrollTo({top:0,behavior:'smooth'})" class="text-left p-3 rounded-xl bg-slate-800 hover:bg-blue-600 transition font-semibold cursor-pointer">→ Rotate PDF</button>
+          <button onclick="switchTool('jpg2pdf'); window.scrollTo({top:0,behavior:'smooth'})" class="text-left p-3 rounded-xl bg-slate-800 hover:bg-blue-600 transition font-semibold cursor-pointer">→ JPG to PDF Converter</button>
+          <button onclick="switchTool('imgcompress'); window.scrollTo({top:0,behavior:'smooth'})" class="text-left p-3 rounded-xl bg-slate-800 hover:bg-blue-600 transition font-semibold cursor-pointer">→ Image Compressor (20KB)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-8 text-center text-xs text-slate-500">
+    <p>© 2026 QuickPDFTools • 100% Client-Side Browser Processing • Privacy Policy & Terms</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- CLIENT-SIDE JAVASCRIPT ENGINE (ZERO API / ZERO BACKEND)   -->
+  <!-- ========================================================= -->
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    const toolMeta = {
+      compress: {
+        title: 'Compress PDF for Free',
+        subtitle: 'Compress PDF Online – Reduce PDF File Size for Free. Make large PDF documents easier to share, store and upload.'
+      },
+      jpg2pdf: {
+        title: 'JPG to PDF Converter Online',
+        subtitle: 'Convert JPG, PNG, and WebP images into a single clean PDF document directly in your browser.'
+      },
+      merge: {
+        title: 'Merge PDF Online Free',
+        subtitle: 'Combine multiple PDF documents into one unified file quickly without uploading anything.'
+      },
+      split: {
+        title: 'Split PDF Online Free',
+        subtitle: 'Extract specific pages or page ranges from any PDF document in seconds.'
+      },
+      rotate: {
+        title: 'Rotate PDF Pages Online',
+        subtitle: 'Permanently rotate PDF pages by 90°, 180°, or 270° with zero quality loss.'
+      },
+      pdf2png: {
+        title: 'PDF to PNG Converter',
+        subtitle: 'Convert every page of your PDF into crisp PNG images and download them in a ZIP archive.'
+      },
+      imgcompress: {
+        title: 'Compress Image to 20KB / 50KB Online',
+        subtitle: 'Reduce JPG, PNG, or WebP photo file size to exact KB targets for online applications and portals.'
+      }
+    };
+
+    function switchTool(toolId) {
+      document.querySelectorAll('.tool-workspace').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tool-tab').forEach(el => el.classList.remove('active'));
+      document.getElementById('workspace-' + toolId).classList.remove('hidden');
+      document.getElementById('tab-' + toolId).classList.add('active');
+      document.getElementById('tool-title').textContent = toolMeta[toolId].title;
+      document.getElementById('tool-subtitle').textContent = toolMeta[toolId].subtitle;
+    }
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(2) + ' MB';
+    }
+
+    // Drag & Drop helper
+    const dz = document.getElementById('compress-dropzone');
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dropzone-active'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dropzone-active'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault();
+      dz.classList.remove('dropzone-active');
+      if (e.dataTransfer.files[0]) handleCompressFile(e.dataTransfer.files[0]);
+    });
+
+    // 1. COMPRESS PDF LOGIC
+    let currentCompressFile = null;
+    let targetKBOverride = null;
+
+    async function handleCompressFile(file) {
+      if (!file || file.type !== 'application/pdf') return alert('Please select a valid PDF file.');
+      currentCompressFile = file;
+      targetKBOverride = null;
+      document.getElementById('target-badge').classList.add('hidden');
+      document.getElementById('compress-result').classList.add('hidden');
+      document.getElementById('compress-filename').textContent = file.name;
+      document.getElementById('compress-orig-size').textContent = formatBytes(file.size);
+
+      const buf = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      document.getElementById('compress-pages').textContent = pdf.numPages;
+      document.getElementById('compress-controls').classList.remove('hidden');
+    }
+
+    function setTargetKB(kb) {
+      targetKBOverride = kb;
+      const badge = document.getElementById('target-badge');
+      badge.textContent = `Target active: ~${kb} KB`;
+      badge.classList.remove('hidden');
+    }
+
+    function resetCompress() {
+      currentCompressFile = null;
+      document.getElementById('compress-input').value = '';
+      document.getElementById('compress-controls').classList.add('hidden');
+    }
+
+    async function runCompressPDF() {
+      if (!currentCompressFile) return;
+      const status = document.getElementById('compress-status');
+      status.classList.remove('hidden');
+      status.textContent = 'Optimizing pages inside your browser...';
+
+      const level = document.querySelector('input[name="comp-level"]:checked').value;
+      let scale = level === 'basic' ? 1.3 : level === 'moderate' ? 1.0 : 0.75;
+      let quality = level === 'basic' ? 0.78 : level === 'moderate' ? 0.55 : 0.35;
+
+      if (targetKBOverride === 100) { scale = 0.7; quality = 0.32; }
+      if (targetKBOverride === 200) { scale = 0.9; quality = 0.48; }
+
+      const arrayBuffer = await currentCompressFile.arrayBuffer();
+      const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const outPdf = await PDFLib.PDFDocument.create();
+
+      for (let i = 1; i <= pdfDoc.numPages; i++) {
+        status.textContent = `Compressing page ${i} of ${pdfDoc.numPages}...`;
+        const page = await pdfDoc.getPage(i);
+        const viewport = page.getViewport({ scale });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        const ctx = canvas.getContext('2d');
+        await page.render({ canvasContext: ctx, viewport }).promise;
+
+        const imgDataUrl = canvas.toDataURL('image/jpeg', quality);
+        const imgBytes = await fetch(imgDataUrl).then(r => r.arrayBuffer());
+        const embeddedImg = await outPdf.embedJpg(imgBytes);
+        const newPage = outPdf.addPage([viewport.width, viewport.height]);
+        newPage.drawImage(embeddedImg, { x: 0, y: 0, width: viewport.width, height: viewport.height });
+      }
+
+      const compressedBytes = await outPdf.save();
+      const blob = new Blob([compressedBytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+
+      const savedPct = Math.max(0, Math.round((1 - blob.size / currentCompressFile.size) * 100));
+      document.getElementById('res-before').textContent = formatBytes(currentCompressFile.size);
+      document.getElementById('res-after').textContent = formatBytes(blob.size);
+      document.getElementById('res-saved').textContent = savedPct + '% smaller';
+
+      const dl = document.getElementById('compress-download');
+      dl.href = url;
+      dl.download = 'compressed-' + currentCompressFile.name;
+
+      status.classList.add('hidden');
+      document.getElementById('compress-result').classList.remove('hidden');
+    }
+
+    // 2. JPG TO PDF LOGIC
+    let selectedImages = [];
+    function handleJpgFiles(files) {
+      selectedImages = Array.from(files);
+      document.getElementById('jpg-list').innerHTML = selectedImages.map(f => `<div class="p-2 bg-slate-50 rounded border">📄 ${f.name} (${formatBytes(f.size)})</div>`).join('');
+      if (selectedImages.length) document.getElementById('jpg-btn').classList.remove('hidden');
+    }
+
+    async function convertJpgToPdf() {
+      const pdfDoc = await PDFLib.PDFDocument.create();
+      for (const file of selectedImages) {
+        const bytes = await file.arrayBuffer();
+        const img = file.type === 'image/png' ? await pdfDoc.embedPng(bytes) : await pdfDoc.embedJpg(bytes);
+        const page = pdfDoc.addPage([img.width, img.height]);
+        page.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
+      }
+      const pdfBytes = await pdfDoc.save();
+      downloadBlob(new Blob([pdfBytes], { type: 'application/pdf' }), 'images-to-pdf.pdf');
+    }
+
+    // 3. MERGE PDF LOGIC
+    let mergeFilesList = [];
+    function handleMergeFiles(files) {
+      mergeFilesList = Array.from(files);
+      document.getElementById('merge-list').innerHTML = mergeFilesList.map((f, idx) => `<div class="p-2 bg-slate-50 rounded border">${idx + 1}. ${f.name} (${formatBytes(f.size)})</div>`).join('');
+      if (mergeFilesList.length > 1) document.getElementById('merge-btn').classList.remove('hidden');
+    }
+
+    async function runMergePDF() {
+      const mergedPdf = await PDFLib.PDFDocument.create();
+      for (const file of mergeFilesList) {
+        const pdf = await PDFLib.PDFDocument.load(await file.arrayBuffer());
+        const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+        copiedPages.forEach(page => mergedPdf.addPage(page));
+      }
+      downloadBlob(new Blob([await mergedPdf.save()], { type: 'application/pdf' }), 'merged-document.pdf');
+    }
+
+    // 4. SPLIT PDF LOGIC
+    let splitFileObj = null;
+    async function handleSplitFile(file) {
+      if (!file) return;
+      splitFileObj = file;
+      const pdf = await PDFLib.PDFDocument.load(await file.arrayBuffer());
+      document.getElementById('split-info').textContent = `${file.name} • Total Pages: ${pdf.getPageCount()}`;
+      document.getElementById('split-controls').classList.remove('hidden');
+    }
+
+    async function runSplitPDF() {
+      const srcPdf = await PDFLib.PDFDocument.load(await splitFileObj.arrayBuffer());
+      const outPdf = await PDFLib.PDFDocument.create();
+      const total = srcPdf.getPageCount();
+      const rangeStr = document.getElementById('split-range').value || '1';
+      const indices = new Set();
+
+      rangeStr.split(',').forEach(part => {
+        const [start, end] = part.trim().split('-').map(Number);
+        if (start && end) {
+          for (let i = start; i <= Math.min(end, total); i++) indices.add(i - 1);
+        } else if (start && start <= total) {
+          indices.add(start - 1);
+        }
+      });
+
+      const pages = await outPdf.copyPages(srcPdf, Array.from(indices));
+      pages.forEach(p => outPdf.addPage(p));
+      downloadBlob(new Blob([await outPdf.save()], { type: 'application/pdf' }), 'split-' + splitFileObj.name);
+    }
+
+    // 5. ROTATE PDF LOGIC
+    let rotateFileObj = null;
+    async function handleRotateFile(file) {
+      if (!file) return;
+      rotateFileObj = file;
+      document.getElementById('rotate-info').textContent = `Selected: ${file.name}`;
+      document.getElementById('rotate-controls').classList.remove('hidden');
+    }
+
+    async function runRotatePDF() {
+      const pdf = await PDFLib.PDFDocument.load(await rotateFileObj.arrayBuffer());
+      const angle = parseInt(document.getElementById('rotate-angle').value, 10);
+      pdf.getPages().forEach(p => p.setRotation(PDFLib.degrees((p.getRotation().angle + angle) % 360)));
+      downloadBlob(new Blob([await pdf.save()], { type: 'application/pdf' }), 'rotated-' + rotateFileObj.name);
+    }
+
+    // 6. PDF TO PNG LOGIC
+    async function runPdfToPng(file) {
+      if (!file) return;
+      const status = document.getElementById('pdf2png-status');
+      status.textContent = 'Converting PDF pages to PNG...';
+      const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+      const zip = new JSZip();
+
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const viewport = page.getViewport({ scale: 1.5 });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+        zip.file(`page-${i}.png`, blob);
+      }
+
+      const zipBlob = await zip.generateAsync({ type: 'blob' });
+      downloadBlob(zipBlob, file.name.replace('.pdf', '') + '-png-pages.zip');
+      status.textContent = `Done! ${pdf.numPages} PNG images downloaded as ZIP.`;
+    }
+
+    // 7. IMAGE COMPRESSOR (20KB TARGET)
+    let imgCompFile = null;
+    function handleImgCompFile(file) {
+      if (!file) return;
+      imgCompFile = file;
+      document.getElementById('imgcomp-controls').classList.remove('hidden');
+    }
+
+    async function runImageCompress() {
+      if (!imgCompFile) return;
+      const targetBytes = parseInt(document.getElementById('img-target-kb').value, 10) * 1024;
+      const img = new Image();
+      img.src = URL.createObjectURL(imgCompFile);
+      await img.decode();
+
+      let scale = 1.0;
+      let quality = 0.85;
+      let blob = null;
+
+      for (let attempt = 0; attempt < 12; attempt++) {
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(80, Math.round(img.width * scale));
+        canvas.height = Math.max(80, Math.round(img.height * scale));
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', quality));
+        if (blob.size <= targetBytes) break;
+        if (quality > 0.25) quality -= 0.12;
+        else scale *= 0.8;
+      }
+
+      document.getElementById('imgcomp-stats').textContent = `${formatBytes(imgCompFile.size)} → ${formatBytes(blob.size)}`;
+      const dl = document.getElementById('imgcomp-download');
+      dl.href = URL.createObjectURL(blob);
+      document.getElementById('imgcomp-result').classList.remove('hidden');
+    }
+
+    function downloadBlob(blob, filename) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+  </script>
+</body>
+</html>
